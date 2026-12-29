@@ -24,13 +24,13 @@
 15. Lịch sử, chi tiết và trạng thái đơn
 16. Hủy đơn trước ngày nhận
 
-## D. Thanh toán online (N4, N5 hỗ trợ hosting)
+## D. Thanh toán online (N2, N5 hỗ trợ hosting)
 17. Chọn cách trả tiền thuê: VNPAY hoặc khi nhận đồ
 18. Thanh toán qua VNPAY sandbox
 19. Tự ghi nhận kết quả từ VNPAY, thành công thì đơn chuyển sang "Đã xác nhận"
 20. Thanh toán lại nếu lỗi; quá 15 phút chưa trả thì nhả lịch
 
-## E. Admin (N5)
+## E. Admin (N5, riêng mục 29 do N1)
 21. Quản lý danh mục
 22. Quản lý sản phẩm, có upload ảnh
 23. Quản lý từng món đồ: sẵn sàng, bảo trì, ngừng dùng
