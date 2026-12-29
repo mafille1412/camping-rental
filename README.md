@@ -12,7 +12,14 @@ Website cho thuê đồ cắm trại theo ngày. Bài tập nhóm môn Lập tr�
 3. Bật Apache và MySQL trong XAMPP.
 4. Mở <http://localhost/camping-rental/>.
 
-Khi `database/schema.sql` có trong repo (issue N2-1), tạo database `camping_rental` trong phpMyAdmin rồi import file đó.
+### Tạo database
+
+1. Mở <http://localhost/phpmyadmin>, tạo database `camping_rental` với collation `utf8mb4_unicode_ci`.
+2. Import `database/schema.sql`, sau đó import `database/seed.sql`.
+
+Tài khoản mẫu (mật khẩu `demo1234`): `admin@example.com`, `khach1@example.com`, `khach2@example.com`. Phải đổi mật khẩu admin khi đưa lên hosting.
+
+Muốn làm lại từ đầu thì xóa database, tạo lại rồi import hai file trên.
 
 ## Thêm một trang mới
 
