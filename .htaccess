@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Chặn truy cập trực tiếp vào mã nguồn, cấu hình và file SQL
+RewriteRule ^(app|config|database|docs|\.git|\.github)(/|$) - [F,L]
+
+# File tĩnh có thật thì trả về luôn, còn lại chuyển vào index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
