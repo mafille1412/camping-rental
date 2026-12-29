@@ -12,4 +12,10 @@ return [
         'user' => 'root',
         'password' => '',
     ],
+    // Điền mã nhận qua email sau khi đăng ký VNPAY sandbox
+    'vnpay' => [
+        'tmn_code' => '',
+        'hash_secret' => '',
+        'pay_url' => 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+    ],
 ];

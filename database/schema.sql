@@ -51,6 +51,7 @@ CREATE TABLE rentals (
     end_date         DATE NOT NULL,
     returned_date    DATE NULL,
     status           ENUM('pending', 'confirmed', 'renting', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+    payment_method   ENUM('store', 'vnpay') NOT NULL DEFAULT 'store' COMMENT 'Cách trả tiền thuê. Tiền cọc luôn thu tại cửa hàng',
     discount_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
     rental_total     INT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'Tiền thuê sau giảm giá',
     deposit_total    INT UNSIGNED NOT NULL DEFAULT 0,
@@ -73,4 +74,20 @@ CREATE TABLE rental_items (
     CONSTRAINT fk_items_rental FOREIGN KEY (rental_id) REFERENCES rentals (id) ON DELETE CASCADE,
     CONSTRAINT fk_items_unit FOREIGN KEY (unit_id) REFERENCES product_units (id),
     UNIQUE KEY uq_items_rental_unit (rental_id, unit_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Mỗi lần khách bấm thanh toán VNPAY là một dòng, nên một đơn có thể có nhiều lần thử.
+-- Cần hoàn tiền = payments.status 'success', rentals.status 'cancelled', refunded_at còn NULL.
+CREATE TABLE payments (
+    id                   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    rental_id            INT UNSIGNED NOT NULL,
+    txn_ref              VARCHAR(100) NOT NULL UNIQUE COMMENT 'Mã gửi sang VNPAY (vnp_TxnRef)',
+    amount               INT UNSIGNED NOT NULL COMMENT 'Đơn vị đồng. Khi gửi VNPAY phải nhân 100',
+    status               ENUM('pending', 'success', 'failed') NOT NULL DEFAULT 'pending',
+    vnp_response_code    VARCHAR(2)  NULL,
+    vnp_transaction_no   VARCHAR(20) NULL,
+    paid_at              DATETIME NULL,
+    refunded_at          DATETIME NULL COMMENT 'Admin đánh dấu sau khi hoàn tiền cho khách',
+    created_at           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_payments_rental FOREIGN KEY (rental_id) REFERENCES rentals (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

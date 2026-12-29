@@ -48,11 +48,11 @@ INSERT INTO rentals (id, user_id, start_date, end_date, returned_date, status, c
 (3, 2, CURDATE() - INTERVAL 1 DAY,  CURDATE() + INTERVAL 1 DAY,  NULL, 'renting',   NOW() - INTERVAL 3 DAY),
 -- 4: đang thuê, đã quá hạn 2 ngày
 (4, 3, CURDATE() - INTERVAL 5 DAY,  CURDATE() - INTERVAL 2 DAY,  NULL, 'renting',   NOW() - INTERVAL 7 DAY),
--- 5: đã xác nhận, sắp nhận đồ. Lều 8 người chỉ có 1 chiếc nên kín lịch những ngày này
+-- 5: đã trả tiền thuê qua VNPAY nên tự xác nhận, sắp nhận đồ. Lều 8 người chỉ có 1 chiếc nên kín lịch những ngày này
 (5, 2, CURDATE() + INTERVAL 3 DAY,  CURDATE() + INTERVAL 5 DAY,  NULL, 'confirmed', NOW() - INTERVAL 1 DAY),
 -- 6: chờ xác nhận
 (6, 3, CURDATE() + INTERVAL 7 DAY,  CURDATE() + INTERVAL 13 DAY, NULL, 'pending',   NOW()),
--- 7: đã hủy
+-- 7: đã hủy sau khi trả qua VNPAY, admin chưa hoàn tiền
 (7, 2, CURDATE() + INTERVAL 3 DAY,  CURDATE() + INTERVAL 4 DAY,  NULL, 'cancelled', NOW() - INTERVAL 2 DAY);
 
 -- Tiền cọc = 30% giá trị món đồ
@@ -87,3 +87,17 @@ JOIN (
 SET r.rental_total  = ROUND(i.day_total * (DATEDIFF(r.end_date, r.start_date) + 1) * (100 - r.discount_percent) / 100),
     r.deposit_total = i.deposit_total,
     r.late_fee      = ROUND(i.day_total * 1.5 * GREATEST(DATEDIFF(COALESCE(r.returned_date, r.end_date), r.end_date), 0));
+
+UPDATE rentals SET payment_method = 'vnpay' WHERE id IN (5, 7);
+
+-- Đơn 5: lần đầu lỗi (mã 24 = khách hủy giao dịch), lần sau thành công. Mã giao dịch là số giả.
+INSERT INTO payments (rental_id, txn_ref, amount, status, vnp_response_code, vnp_transaction_no, paid_at, created_at)
+SELECT r.id, x.txn_ref, r.rental_total, x.status, x.code, x.transaction_no,
+       IF(x.status = 'success', r.created_at + INTERVAL x.minutes_later + 2 MINUTE, NULL),
+       r.created_at + INTERVAL x.minutes_later MINUTE
+FROM (
+    SELECT 5 AS rental_id, 'DEMO5-1' AS txn_ref, 'failed' AS status, '24' AS code, NULL AS transaction_no, 1 AS minutes_later
+    UNION ALL SELECT 5, 'DEMO5-2', 'success', '00', '90000001', 5
+    UNION ALL SELECT 7, 'DEMO7-1', 'success', '00', '90000002', 1
+) x
+JOIN rentals r ON r.id = x.rental_id;
