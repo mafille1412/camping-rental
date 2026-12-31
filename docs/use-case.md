@@ -68,7 +68,7 @@ File gốc để chỉnh sửa: [use-case.drawio](use-case.drawio), mở bằng 
 1. Khách mở chi tiết đơn và bấm hủy.
 2. Hệ thống hỏi xác nhận.
 3. Khách đồng ý, hệ thống chuyển đơn sang "Đã hủy" và nhả lịch.
-4. Nếu khách đã trả online, đơn vào danh sách cần hoàn tiền của admin.
+4. Nếu khách đã trả online, đơn vào danh sách cần hoàn tiền của admin (đề xuất hoàn 100% tiền thuê).
 
 **Ngoại lệ**
 

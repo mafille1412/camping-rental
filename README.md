@@ -1,4 +1,4 @@
-# Camping Rental
+# CAMPORA
 
 Website cho thuê đồ cắm trại theo ngày. Bài tập nhóm môn Lập trình web, dùng PHP, HTML/CSS và MySQL.
 
