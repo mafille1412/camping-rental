@@ -29,6 +29,15 @@ Muốn làm lại từ đầu thì xóa database, tạo lại rồi import hai f
 
 Mọi dữ liệu in ra HTML phải qua `e()`. Mọi form POST phải có `<?= csrf_field() ?>`.
 
+## Đăng nhập và phân quyền
+
+Gọi ở dòng đầu của action:
+
+- `$user = Auth::requireLogin();` cho trang cần đăng nhập. `$user['id']` là khách hiện tại.
+- `Auth::requireAdmin();` cho mọi action của trang admin, kể cả action POST.
+
+Hiện thông báo ở trang kế tiếp bằng `flash('...')`, đọc ô trong form bằng `post('ten_o')`.
+
 ## Quy trình
 
 - Không push thẳng vào `main`. Mỗi issue một branch: `feature/<số issue>-<tên ngắn>`.

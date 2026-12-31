@@ -2,3 +2,8 @@
 body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
 .site-header { padding: 1rem; border-bottom: 1px solid #ddd; }
 .container { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.site-nav form { margin: 0; }
+.link-button { padding: 0; border: 0; background: none; color: #1675d1; font: inherit; text-decoration: underline; cursor: pointer; }
+.flash { padding: .75rem 1rem; border-radius: 8px; background: #f2f6fc; }

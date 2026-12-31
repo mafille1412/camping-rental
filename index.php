@@ -29,9 +29,4 @@ session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 $router = new App\Core\Router();
 require __DIR__ . '/app/routes.php';
 
-$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
-$base = $config['base_url'];
-if ($base !== '' && ($path === $base || str_starts_with($path, $base . '/'))) {
-    $path = substr($path, strlen($base));
-}
-$router->dispatch($_SERVER['REQUEST_METHOD'], $path);
+$router->dispatch($_SERVER['REQUEST_METHOD'], current_path());

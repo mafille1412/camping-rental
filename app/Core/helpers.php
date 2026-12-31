@@ -48,3 +48,38 @@ function verify_csrf(): void
         exit('Phiên làm việc đã hết hạn. Hãy tải lại trang và thử lại.');
     }
 }
+
+/** Đường dẫn đang mở, đã bỏ phần base_url. */
+function current_path(): string
+{
+    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+    $base = config('base_url');
+    if ($base !== '' && ($path === $base || str_starts_with($path, $base . '/'))) {
+        $path = substr($path, strlen($base));
+    }
+    return $path;
+}
+
+/** Một ô chữ trong form POST. Mật khẩu thì truyền $trim = false để giữ nguyên dấu cách. */
+function post(string $key, bool $trim = true): string
+{
+    $value = $_POST[$key] ?? '';
+    // Bỏ dữ liệu sai kiểu, sai UTF-8 hoặc chứa ký tự NUL, vì MySQL và password_hash() sẽ báo lỗi
+    if (!is_string($value) || !mb_check_encoding($value, 'UTF-8') || str_contains($value, "\0")) {
+        return '';
+    }
+    return $trim ? trim($value) : $value;
+}
+
+/** Lưu một thông báo để hiện ở trang kế tiếp. */
+function flash(string $message): void
+{
+    $_SESSION['flash'] = $message;
+}
+
+function pull_flash(): ?string
+{
+    $message = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+    return $message;
+}

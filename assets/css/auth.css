@@ -1,0 +1,6 @@
+.auth { max-width: 420px; margin: 2rem auto; }
+.auth label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+.auth input { width: 100%; padding: .625rem .75rem; border: 1px solid #8a94a6; border-radius: 8px; font: inherit; }
+.auth input[aria-invalid="true"] { border-color: #b4234a; }
+.auth button { width: 100%; margin-top: 1.5rem; padding: .75rem; border: 0; border-radius: 8px; background: #1675d1; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.auth__error { margin: .25rem 0 0; color: #b4234a; }
